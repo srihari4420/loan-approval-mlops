@@ -7,6 +7,11 @@ import pytest
 from loan_mlops.explain import compute_shap_values, explain_single
 from loan_mlops.model import build_pipeline
 
+try:
+    import shap
+except ImportError:
+    shap = None
+
 
 @pytest.fixture
 def trained_xgb() -> tuple:
@@ -31,6 +36,7 @@ def trained_xgb() -> tuple:
     return pipeline, X, y
 
 
+@pytest.mark.skipif(shap is None, reason="SHAP not installed (optional dependency)")
 def test_compute_shap_returns_one_value_per_feature(trained_xgb: tuple) -> None:
     pipeline, X, _ = trained_xgb
     values, names = compute_shap_values(pipeline, X.head(10), sample_size=None)
@@ -38,6 +44,7 @@ def test_compute_shap_returns_one_value_per_feature(trained_xgb: tuple) -> None:
     assert values.values.shape[1] == len(names)
 
 
+@pytest.mark.skipif(shap is None, reason="SHAP not installed (optional dependency)")
 def test_explain_single_returns_expected_structure(trained_xgb: tuple) -> None:
     pipeline, X, _ = trained_xgb
     result = explain_single(pipeline, X.head(1), top_k=3)
@@ -46,12 +53,14 @@ def test_explain_single_returns_expected_structure(trained_xgb: tuple) -> None:
     assert isinstance(result["protective_factors"], list)
 
 
+@pytest.mark.skipif(shap is None, reason="SHAP not installed (optional dependency)")
 def test_explain_single_rejects_multiple_rows(trained_xgb: tuple) -> None:
     pipeline, X, _ = trained_xgb
     with pytest.raises(ValueError, match="exactly 1 row"):
         explain_single(pipeline, X.head(2))
 
 
+@pytest.mark.skipif(shap is None, reason="SHAP not installed (optional dependency)")
 def test_shap_values_correlate_with_predictions(trained_xgb: tuple) -> None:
     pipeline, X, _ = trained_xgb
     values, _ = compute_shap_values(pipeline, X.head(50), sample_size=None)

@@ -107,7 +107,21 @@ def create_app() -> FastAPI:
 
         submitted = application.model_dump(by_alias=True, exclude={"application_id"})
         row_dict = {col: submitted.get(col, np.nan) for col in expected_cols}
+        # Build DataFrame with explicit object dtype for all string columns to avoid
+        # pandas 2.3 StringDtype incompatibility with sklearn's OneHotEncoder.
         row = pd.DataFrame([row_dict], columns=list(expected_cols))
+        row = row.convert_dtypes(
+            convert_string=False,
+            convert_integer=False,
+            convert_boolean=False,
+            convert_floating=False,
+        )
+        # Force all object/string columns to plain object
+        for col in row.columns:
+            if row[col].dtype.name in ("string", "string[python]") or pd.api.types.is_string_dtype(
+                row[col]
+            ):
+                row[col] = row[col].astype(object)
 
         try:
             proba = float(model.predict_proba(row)[0, 1])

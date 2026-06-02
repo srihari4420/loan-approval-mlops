@@ -18,4 +18,4 @@ A loan default classifier served via a FastAPI HTTP service. Built to demonstrat
 - **Audit log**: every prediction recorded with model version, cohort, score, decision, factors, latency, correlation ID
 - **Observability**: structured JSON logging with correlation IDs propagated through every request
 
-### Architecture
+### Architecture![](image.png)

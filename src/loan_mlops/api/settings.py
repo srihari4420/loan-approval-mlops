@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite:///predictions.db"
 
+    # MLflow
+    mlflow_tracking_uri: str = "file:./mlruns"
+    registered_model_name: str = "loan_default_classifier"
+    model_stage: str = "Production"
+
 
 @lru_cache
 def get_settings() -> Settings:

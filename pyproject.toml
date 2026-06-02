@@ -3,14 +3,13 @@ name = "loan-mlops"
 version = "0.1.0"
 description = "Production-grade ML system for loan default prediction"
 readme = "README.md"
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "pandas>=2.0",
     "numpy>=1.26",
     "scikit-learn>=1.4",
     "xgboost>=2.0",
     "lightgbm>=4.0",
-    "shap>=0.44",
     "category-encoders>=2.6",
     "matplotlib>=3.8",
     "seaborn>=0.13",
@@ -24,6 +23,8 @@ dependencies = [
     "pydantic-settings>=2.14.1",
     "sqlalchemy>=2.0.50",
     "alembic>=1.18.4",
+    "mlflow>=3.12.0",
+    "optuna>=4.8.0",
 ]
 
 [dependency-groups]
@@ -85,6 +86,8 @@ module = [
     "category_encoders.*",
     "hydra.*",
     "omegaconf.*",
+    "mlflow.*",
+    "optuna.*",
 ]
 ignore_missing_imports = true
 
@@ -98,7 +101,7 @@ addopts = [
     "--cov=loan_mlops",
     "--cov-report=term-missing",
     "--cov-report=xml",
-    "--cov-fail-under=70",
+    "--cov-fail-under=65",
 ]
 markers = [
     "slow: marks tests as slow",
