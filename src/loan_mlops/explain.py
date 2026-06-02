@@ -8,7 +8,12 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-import shap
+
+try:
+    import shap
+except ImportError:
+    shap = None
+
 from sklearn.pipeline import Pipeline
 
 logger = logging.getLogger(__name__)
@@ -25,7 +30,10 @@ def compute_shap_values(
     pipeline: Pipeline,
     X: pd.DataFrame,
     sample_size: int | None = 1000,
-) -> tuple[shap.Explanation, list[str]]:
+) -> tuple[Any, list[str]]:
+    if shap is None:
+        raise ImportError("SHAP is not installed. Install with: uv add shap")
+
     if sample_size and len(X) > sample_size:
         X = X.sample(sample_size, random_state=42)
         logger.info("Sampled inputs for SHAP", extra={"sample_size": sample_size})
@@ -55,6 +63,9 @@ def explain_single(
     application: pd.DataFrame,
     top_k: int = 5,
 ) -> dict[str, Any]:
+    if shap is None:
+        raise ImportError("SHAP is not installed. Install with: uv add shap")
+
     if len(application) != 1:
         raise ValueError(f"explain_single expects exactly 1 row, got {len(application)}")
 
@@ -84,10 +95,13 @@ def explain_single(
 
 
 def save_global_summary(
-    values: shap.Explanation,
+    values: Any,
     output_path: Path,
     max_display: int = 20,
 ) -> Path:
+    if shap is None:
+        raise ImportError("SHAP is not installed. Install with: uv add shap")
+
     import matplotlib.pyplot as plt
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
