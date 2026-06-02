@@ -71,7 +71,7 @@ def log_run(
             "Logged MLflow run",
             extra={"run_id": run.info.run_id, "registered_as": register_as},
         )
-        return run.info.run_id
+        return run.info.run_id  # type: ignore[no-any-return]
 
 
 def load_from_registry(model_name: str, stage: str = "Production") -> Pipeline:
