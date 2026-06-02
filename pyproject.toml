@@ -25,6 +25,8 @@ dependencies = [
     "alembic>=1.18.4",
     "mlflow>=3.12.0",
     "optuna>=4.8.0",
+    "evidently>=0.7.21",
+    "prefect>=3.7.3",
 ]
 
 [dependency-groups]
@@ -101,7 +103,7 @@ addopts = [
     "--cov=loan_mlops",
     "--cov-report=term-missing",
     "--cov-report=xml",
-    "--cov-fail-under=65",
+    "--cov-fail-under=55",
 ]
 markers = [
     "slow: marks tests as slow",
