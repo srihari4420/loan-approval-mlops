@@ -90,6 +90,8 @@ module = [
     "omegaconf.*",
     "mlflow.*",
     "optuna.*",
+    "evidently.*",
+    "prefect.*",
 ]
 ignore_missing_imports = true
 
