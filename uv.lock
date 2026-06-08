@@ -2080,7 +2080,7 @@ wheels = [
 
 [[package]]
 name = "kaggle"
-version = "2.2.0"
+version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bleach" },
@@ -2089,14 +2089,15 @@ dependencies = [
     { name = "packaging" },
     { name = "protobuf" },
     { name = "python-dateutil" },
+    { name = "python-dotenv" },
     { name = "python-slugify" },
     { name = "requests" },
     { name = "tqdm" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/7a/4e3c1242bc193aad2fdb5fbae3130d0bcab925a36eab4fbf2e494152474e/kaggle-2.2.0.tar.gz", hash = "sha256:ea0cd0331bb3810ffc27955c0a4d5a61bf7dab0a5eb66c4a2135c8f04a9ab94a", size = 211654, upload-time = "2026-05-26T23:27:11.225Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/8a/d3813cc61484f7f40c96068e6e20bd00d81f5db5bfa94513eb5c13ec3f21/kaggle-2.2.1.tar.gz", hash = "sha256:4675f19fa9487fb3072af5633ce8f07ab6a70d2f5f96d85593d0ab05ed5f65dc", size = 219589, upload-time = "2026-06-03T15:56:42.364Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/76/d9e0f07d79ce4040475c68b1214a3c377dd46311cd0184b24e0b339efe08/kaggle-2.2.0-py3-none-any.whl", hash = "sha256:45240a5569bf8fae8e292d245138020c810e7701e557aadd3b7f25a5c64819ac", size = 128473, upload-time = "2026-05-26T23:27:09.996Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/cf/2ac0b4230e16c5c837d1e403536eaec8d2435e8c75bae703a5de20ced737/kaggle-2.2.1-py3-none-any.whl", hash = "sha256:1dd35930af5a781450a1930cdfd104659e5b1bbd520cca5ce0e0b8bd573fa8fc", size = 132792, upload-time = "2026-06-03T15:56:41.006Z" },
 ]
 
 [[package]]
@@ -2309,7 +2310,7 @@ dev = [
     { name = "aiosqlite", specifier = ">=0.22.1" },
     { name = "dvc", specifier = ">=3.50" },
     { name = "httpx", specifier = ">=0.28.1" },
-    { name = "kaggle", specifier = ">=1.6" },
+    { name = "kaggle", specifier = ">=2.2.1" },
     { name = "mypy", specifier = ">=1.13" },
     { name = "pandas-stubs" },
     { name = "pre-commit", specifier = ">=3.8" },
